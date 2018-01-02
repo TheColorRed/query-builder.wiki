@@ -34,6 +34,22 @@ await db.table('example').join('example2', 'example.id', 'example2.id').where('e
 await db.table('example').join('example2', 'example.id', '!=', 'example2.id').where('example.id', 2).first()
 ```
 
+### Advanced Joins
+
+Some joins are more advanced than a basic join such that it has more than one column join or requirement.
+
+```js
+await db.table('example').join('example2', join => {
+  join.on('example.A', 'example2.B').where('example.A', 10)
+}).get()
+```
+
+With that example we can see that it will create a join that joins on two columns. It also has a where, that specifics that `example.A` has a value of `10`
+
+```sql
+select * from example join example2 on example.A = example.B and example.A = 10
+```
+
 ## where
 
 The where clause can be added one of two ways. You can pass two parameters, which would be the column and value and the `=` operator will be implied. Otherwise you can pass three parameters, which would be the column, operator, then the value.
